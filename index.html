@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPP Exam Specifications Reference Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px; /* Reduced max-width for side-by-side pies */
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+        }
+        .tab-active {
+            border-bottom: 2px solid #0f766e; /* teal-700 */
+            color: #0f766e;
+            font-weight: 600;
+        }
+        .tab-inactive {
+            color: #78716c; /* stone-500 */
+        }
+        .tab-inactive:hover {
+            color: #44403c; /* stone-700 */
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+    <!-- Chosen Palette: Warm Professional - Stone background (neutral), Teal (primary), Amber (accent) -->
+</head>
+<body class="bg-stone-50 text-stone-800 min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-stone-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex">
+                    <div class="flex-shrink-0 flex items-center">
+                        <!-- Added Logo Here -->
+                        <img src="image_7d7b50.jpg" alt="Logo" class="h-10 w-auto mr-3 object-contain" onerror="this.style.display='none'">
+                        <span class="text-xl font-bold text-teal-800 tracking-tight">EPP Specs</span>
+                    </div>
+                    <div class="hidden sm:ml-6 sm:flex sm:space-x-8" id="desktop-nav">
+                        <!-- Nav items injected by JS -->
+                    </div>
+                </div>
+                <div class="flex items-center sm:hidden">
+                    <button id="mobile-menu-btn" class="p-2 rounded-md text-stone-400 hover:text-stone-500 hover:bg-stone-100 focus:outline-none">
+                        <span class="sr-only">Open menu</span>
+                        &#9776; <!-- Unicode Hamburger -->
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="sm:hidden hidden bg-white border-t border-stone-200" id="mobile-menu">
+            <div class="pt-2 pb-4 space-y-1 px-4" id="mobile-nav-items">
+                <!-- Mobile items injected by JS -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in">
+        <div id="app-container">
+            <!-- Dynamic Content Load Here -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-100 border-t border-stone-200 mt-auto">
+        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+            <p class="text-center text-sm text-stone-500">
+                Official Exam Specifications Reference Guide &bull; Levels 1–3 &bull; Document ID: EPP-EXAM-SPEC-001
+            </p>
+            <p class="text-center text-sm text-stone-500 mt-1 font-medium">
+                By. Widad Tabook
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Data Store ---
+        const appData = {
+            general: {
+                formatting: [
+                    { label: "Paper Size", value: "A4 Portrait" },
+                    { label: "Margins", value: "Normal (2.54 cm)" },
+                    { label: "Font", value: "Times New Roman / Century Schoolbook" },
+                    { label: "Body Content", value: "12 pt" },
+                    { label: "Headings", value: "14 pt (Bold)" },
+                    { label: "Instructions", value: "<strong>Bold, Size 13</strong>" },
+                    { label: "Examples", value: "<em>Italics</em>" },
+                    { label: "Writing Topics", value: "<strong><u>Bold & Underlined</u></strong>" },
+                    { label: "Color", value: "Black Only" },
+                    { label: "Page #", value: "Bottom-centered (No Cover)" }
+                ],
+                rules: [
+                    "Listening Audio is played exactly TWO times.",
+                    "Students must use BLUE or BLACK pen only.",
+                    "Section Headers must be ALL CAPS.",
+                    "Question Numbering restarts for each skill.",
+                    "Total page count must be on cover page."
+                ]
+            },
+            marks: {
+                mte: { reading: 7.5, listening: 7.5, writing: 10, total: 25 },
+                lee: { reading: 10, listening: 10, writing: 15, total: 35 }
+            },
+            levels: {
+                1: {
+                    title: "Level 1 (Beginner)",
+                    reading: {
+                        focus: "Everyday/Familiar (Greetings, Jobs, Safety, Routine)",
+                        stats: [
+                            { exam: "MTE", count: "150–200 words" },
+                            { exam: "LEE", count: "200–250 words" }
+                        ],
+                        tasks: ["True/False", "Multiple Choice", "Short Answer", "Matching"],
+                        special: "Part E: Summary Paragraph (Paraphrase passage in simple language)."
+                    },
+                    listening: {
+                        focus: "Task 1: Jobs, PPE, Safety (Monologue). Task 2: Personal info, Routine (Dialogue).",
+                        stats: [
+                            { exam: "MTE", count: "150–200 words (1-1.5 min)" },
+                            { exam: "LEE", count: "180–240 words (~1.52 min)" }
+                        ]
+                    },
+                    writing: {
+                        mte: {
+                            type: "Sentence-level only",
+                            tasks: [
+                                "Punctuation & Capitalization",
+                                "Scrambled Letters (must choose category: 'safety clothing' or 'jobs')",
+                                "Sentence Arrangement",
+                                "Safety Signs (must/mustn't/should)"
+                            ]
+                        },
+                        lee: {
+                            type: "Paragraphs (2 Tasks)",
+                            tasks: [
+                                { name: "Task 1: Descriptive", guide: "Guided", detail: "Topic: Daily routine, Work routine, or Familiar person." },
+                                { name: "Task 2: Descriptive", guide: "Not Guided", detail: "Topic: Personal information / Routine." }
+                            ],
+                            detail: "Two descriptive paragraphs (75–100 words each).",
+                        }
+                    }
+                },
+                2: {
+                    title: "Level 2 (Intermediate)",
+                    reading: {
+                        focus: "MTE: Machines, Tools, Hazards. LEE: Past events, Made in Oman, Instructions.",
+                        stats: [
+                            { exam: "MTE", count: "150–200 words" },
+                            { exam: "LEE", count: "200–300 words" } // Updated to 200-300
+                        ],
+                        tasks: ["MCQs", "True/False", "Short Answer", "Matching", "Gap-fill", "Synonyms/Antonyms (LEE Only)"]
+                    },
+                    listening: {
+                        focus: "Task 1: Tools, Workshop actions (Dialogue). Task 2: Safety, 'Made in Oman' (Monologue).",
+                        stats: [
+                            { exam: "Tasks", count: "Gap-fill (max 2 words), WH Questions, MCQs" }
+                        ]
+                    },
+                    writing: {
+                        mte: [
+                            { name: "Writing 1: Descriptive", topic: "Location of tools, machines & protective equipment", focus: "There is/are, Prepositions of place" },
+                            { name: "Writing 2: Descriptive", topic: "Scenes about actions in the workshop", focus: "There is/are, Present progressive" }
+                        ],
+                        lee: [
+                            { name: "Writing 1: Narrative", topic: "Past events", focus: "Past simple" },
+                            { name: "Writing 2: Process", topic: "Instructions / Performing a task", focus: "Imperative form" }
+                        ]
+                    }
+                },
+                3: {
+                    title: "Level 3 (Advanced)",
+                    reading: {
+                        focus: "MTE: Technical text. LEE: Environmental text.",
+                        stats: [
+                            { exam: "MTE", count: "150–250 words" },
+                            { exam: "LEE", count: "350–400 words" }
+                        ],
+                        tasks: ["True/False", "MCQs", "Short Answer", "Matching (+ distractor)", "Summary gap-fill"]
+                    },
+                    listening: {
+                        focus: "MTE: Workshop safety (Monologue), Travel (Dialogue). LEE: Travel (Monologue), Workshop hazards (Dialogue).",
+                        stats: [
+                            { exam: "MTE Words", count: "Mono: 300-400 | Dial: 250-350" },
+                            { exam: "LEE Words", count: "Mono: 300-450 | Dial: 300-400" }
+                        ]
+                    },
+                    writing: {
+                        mte: [
+                            { name: "Compare & Contrast", topic: "Travel and Culture", marks: 4, words: "150-250", guide: "Guided" },
+                            { name: "Problem–Solution", topic: "Environment & Sustainability", marks: 6, words: "150-250", guide: "Not Guided" }
+                        ],
+                        lee: [
+                            { name: "Descriptive (Bar Chart)", topic: "Data/Charts", marks: 6, words: "150-250", guide: "Guided" },
+                            { name: "Problem–Solution Essay", topic: "Environment & Sustainability", marks: 9, words: "150-250", guide: "Not Guided" }
+                        ]
+                    }
+                }
+            }
+        };
+
+        // --- State ---
+        let currentState = {
+            view: 'general', // general, marks, level1, level2, level3
+            levelTab: 'reading' // reading, listening, writing
+        };
+
+        // --- DOM Elements ---
+        const container = document.getElementById('app-container');
+        const desktopNav = document.getElementById('desktop-nav');
+        const mobileNavItems = document.getElementById('mobile-nav-items');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // --- Components ---
+
+        function renderNav() {
+            const links = [
+                { id: 'general', label: 'General Standards' },
+                { id: 'marks', label: 'Mark Distribution' },
+                { id: 'level1', label: 'Level 1' },
+                { id: 'level2', label: 'Level 2' },
+                { id: 'level3', label: 'Level 3' },
+            ];
+
+            // Desktop
+            desktopNav.innerHTML = links.map(link => `
+                <button onclick="navigate('${link.id}')" 
+                    class="${currentState.view === link.id ? 'border-teal-500 text-stone-900' : 'border-transparent text-stone-500 hover:border-stone-300 hover:text-stone-700'} 
+                    inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors duration-200">
+                    ${link.label}
+                </button>
+            `).join('');
+
+            // Mobile
+            mobileNavItems.innerHTML = links.map(link => `
+                <button onclick="navigate('${link.id}'); toggleMobileMenu()" 
+                    class="${currentState.view === link.id ? 'bg-teal-50 text-teal-700' : 'text-stone-500 hover:bg-stone-50 hover:text-stone-700'} 
+                    block pl-3 pr-4 py-2 border-l-4 text-base font-medium w-full text-left transition-colors duration-200 ${currentState.view === link.id ? 'border-teal-500' : 'border-transparent'}">
+                    ${link.label}
+                </button>
+            `).join('');
+        }
+
+        // --- Views ---
+
+        function getGeneralView() {
+            return `
+                <div class="space-y-8 animate-fade-in">
+                    <div class="text-center pb-6">
+                        <h2 class="text-3xl font-bold text-stone-900">General Examination Standards</h2>
+                        <p class="mt-2 text-lg text-stone-600">Applicable to all exam papers across Levels 1–3.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Formatting Card -->
+                        <div class="bg-white overflow-hidden shadow rounded-lg border border-stone-100">
+                            <div class="px-4 py-5 sm:p-6">
+                                <h3 class="text-lg leading-6 font-medium text-teal-800 border-b border-stone-100 pb-2 mb-4">
+                                    &#9998; Formatting & Typography
+                                </h3>
+                                <dl class="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2">
+                                    ${appData.general.formatting.map(item => `
+                                        <div class="sm:col-span-1">
+                                            <dt class="text-sm font-medium text-stone-500">${item.label}</dt>
+                                            <dd class="mt-1 text-sm text-stone-900">${item.value}</dd>
+                                        </div>
+                                    `).join('')}
+                                </dl>
+                            </div>
+                        </div>
+
+                        <!-- Rules Card -->
+                        <div class="bg-white overflow-hidden shadow rounded-lg border border-stone-100">
+                            <div class="px-4 py-5 sm:p-6">
+                                <h3 class="text-lg leading-6 font-medium text-amber-700 border-b border-stone-100 pb-2 mb-4">
+                                    &#9888; Critical Administration Rules
+                                </h3>
+                                <ul class="space-y-3">
+                                    ${appData.general.rules.map(rule => `
+                                        <li class="flex items-start">
+                                            <span class="text-teal-500 mr-2">&#10003;</span>
+                                            <span class="text-stone-700 text-sm">${rule}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                                <div class="mt-6 bg-stone-50 p-3 rounded-md border border-stone-200">
+                                    <p class="text-xs text-stone-500">
+                                        <strong>Note on Guidance:</strong> <br>
+                                        <span class="text-teal-700 font-bold">Guided Writing:</span> Includes bullet points, tables, pictures, or vocabulary.<br>
+                                        <span class="text-amber-700 font-bold">Not Guided:</span> Topic prompt only. Student organizes everything.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getMarksView() {
+            return `
+                <div class="space-y-6">
+                    <div class="text-center">
+                        <h2 class="text-3xl font-bold text-stone-900">Mark Distribution Framework</h2>
+                        <p class="mt-2 text-stone-600">Weighting breakdown for Mid-Term (MTE) and Level Exit (LEE) exams.</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- MTE Chart -->
+                        <div class="bg-white shadow rounded-lg p-6 border border-stone-100 flex flex-col items-center">
+                            <h3 class="text-lg font-bold text-teal-800 mb-4">MTE (25 Marks)</h3>
+                            <div class="chart-container">
+                                <canvas id="mteChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- LEE Chart -->
+                        <div class="bg-white shadow rounded-lg p-6 border border-stone-100 flex flex-col items-center">
+                            <h3 class="text-lg font-bold text-indigo-800 mb-4">LEE (35 Marks)</h3>
+                            <div class="chart-container">
+                                <canvas id="leeChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getLevelView(levelId) {
+            const data = appData.levels[levelId];
+            return `
+                <div class="space-y-6">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between border-b border-stone-200 pb-4">
+                        <h2 class="text-3xl font-bold text-stone-900">${data.title}</h2>
+                        <!-- Tabs -->
+                        <div class="flex space-x-6 mt-4 md:mt-0">
+                            ${['reading', 'listening', 'writing'].map(tab => `
+                                <button onclick="setTab('${tab}')" 
+                                    class="text-sm uppercase tracking-wide pb-2 ${currentState.levelTab === tab ? 'tab-active' : 'tab-inactive'}">
+                                    ${tab}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="bg-white shadow rounded-lg p-6 min-h-[400px]">
+                        ${renderLevelContent(levelId, currentState.levelTab)}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderLevelContent(level, tab) {
+            const d = appData.levels[level][tab];
+            
+            if (tab === 'reading') {
+                return `
+                    <div class="fade-in space-y-4">
+                        <div class="flex items-center space-x-2 text-teal-700 mb-2">
+                            <span class="text-2xl">&#128214;</span>
+                            <h3 class="text-xl font-bold">Reading Specifications</h3>
+                        </div>
+                        <div class="bg-stone-50 p-4 rounded border-l-4 border-teal-500">
+                            <h4 class="font-bold text-stone-700">Content Themes</h4>
+                            <p class="text-stone-600">${d.focus}</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                            <div class="border rounded p-4">
+                                <h4 class="font-bold text-stone-800 mb-2">Word Counts</h4>
+                                <ul class="space-y-2">
+                                    ${d.stats.map(s => `<li class="flex justify-between"><span class="font-medium">${s.exam}:</span> <span>${s.count}</span></li>`).join('')}
+                                </ul>
+                            </div>
+                            <div class="border rounded p-4">
+                                <h4 class="font-bold text-stone-800 mb-2">Question Types</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    ${d.tasks.map(t => `<span class="bg-stone-100 text-stone-600 px-2 py-1 rounded text-sm">${t}</span>`).join('')}
+                                </div>
+                            </div>
+                        </div>
+                        ${d.special ? `
+                            <div class="mt-4 p-3 bg-amber-50 text-amber-800 text-sm rounded border border-amber-200">
+                                <strong>Important:</strong> ${d.special}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+
+            if (tab === 'listening') {
+                 return `
+                    <div class="fade-in space-y-4">
+                        <div class="flex items-center space-x-2 text-teal-700 mb-2">
+                            <span class="text-2xl">&#127911;</span>
+                            <h3 class="text-xl font-bold">Listening Specifications</h3>
+                        </div>
+                        <div class="bg-stone-50 p-4 rounded border-l-4 border-indigo-500">
+                            <h4 class="font-bold text-stone-700">Tracks & Focus</h4>
+                            <p class="text-stone-600">${d.focus}</p>
+                        </div>
+                         <div class="mt-4 border rounded p-4">
+                            <h4 class="font-bold text-stone-800 mb-2">Length & Duration</h4>
+                            <ul class="space-y-2">
+                                ${d.stats.map(s => `<li class="flex justify-between border-b border-stone-100 last:border-0 py-1"><span class="font-medium">${s.exam}:</span> <span>${s.count}</span></li>`).join('')}
+                            </ul>
+                        </div>
+                        <p class="text-xs text-stone-400 mt-4">* Tracks are played exactly two times.</p>
+                    </div>
+                `;
+            }
+
+            if (tab === 'writing') {
+                if (level == 1) {
+                    return `
+                        <div class="fade-in space-y-6">
+                            <div class="flex items-center space-x-2 text-teal-700">
+                                <span class="text-2xl">&#9997;</span>
+                                <h3 class="text-xl font-bold">Writing Specifications</h3>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- MTE Column -->
+                                <div class="bg-white border border-stone-200 rounded-lg p-5 relative overflow-hidden">
+                                    <div class="absolute top-0 left-0 w-full h-1 bg-teal-500"></div>
+                                    <h4 class="font-bold text-lg mb-2">MTE (10 Marks)</h4>
+                                    <p class="text-sm font-semibold text-stone-500 mb-4">${d.mte.type}</p>
+                                    <ul class="space-y-2 text-sm">
+                                        ${d.mte.tasks.map(t => `<li class="flex items-start"><span class="text-teal-500 mr-2">&bull;</span>${t}</li>`).join('')}
+                                    </ul>
+                                </div>
+
+                                <!-- LEE Column -->
+                                <div class="bg-white border border-stone-200 rounded-lg p-5 relative overflow-hidden">
+                                    <div class="absolute top-0 left-0 w-full h-1 bg-indigo-500"></div>
+                                    <h4 class="font-bold text-lg mb-2">LEE (15 Marks)</h4>
+                                    <p class="text-sm font-semibold text-stone-500 mb-2">${d.lee.detail}</p>
+                                    <div class="space-y-3 mt-4">
+                                        ${d.lee.tasks.map(t => `
+                                            <div class="p-3 bg-stone-50 border rounded-md">
+                                                <div class="flex justify-between items-center mb-1">
+                                                    <span class="font-bold text-stone-800 text-sm">${t.name}</span>
+                                                    <span class="text-xs font-bold px-2 py-0.5 rounded ${t.guide === 'Guided' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">${t.guide}</span>
+                                                </div>
+                                                <p class="text-xs text-stone-600">${t.detail}</p>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                if (level == 2) {
+                     return `
+                        <div class="fade-in space-y-6">
+                            <div class="flex items-center space-x-2 text-teal-700">
+                                <span class="text-2xl">&#9997;</span>
+                                <h3 class="text-xl font-bold">Writing Specifications</h3>
+                            </div>
+
+                            <!-- MTE -->
+                            <div>
+                                <h4 class="text-lg font-bold text-stone-800 mb-3 border-b pb-1">MTE (Mid-Term)</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    ${d.mte.map(task => `
+                                        <div class="border border-l-4 border-l-green-500 rounded p-4 shadow-sm bg-white">
+                                            <h5 class="font-bold text-stone-900">${task.name}</h5>
+                                            <div class="mt-2 text-sm text-stone-600">
+                                                <p class="mb-1"><span class="font-bold text-teal-700">Theme:</span> <strong><u>${task.topic}</u></strong></p>
+                                                <p><span class="font-bold text-amber-700">Grammar:</span> ${task.focus}</p>
+                                            </div>
+                                            <span class="inline-block mt-2 text-xs font-bold px-2 py-1 rounded bg-green-100 text-green-800">Guided</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- LEE -->
+                            <div>
+                                <h4 class="text-lg font-bold text-stone-800 mb-3 border-b pb-1">LEE (Exit Exam)</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    ${d.lee.map(task => `
+                                        <div class="border border-l-4 border-l-green-500 rounded p-4 shadow-sm bg-white">
+                                            <h5 class="font-bold text-stone-900">${task.name}</h5>
+                                            <div class="mt-2 text-sm text-stone-600">
+                                                <p class="mb-1"><span class="font-bold text-teal-700">Theme:</span> <strong><u>${task.topic}</u></strong></p>
+                                                <p><span class="font-bold text-amber-700">Grammar:</span> ${task.focus}</p>
+                                            </div>
+                                            <span class="inline-block mt-2 text-xs font-bold px-2 py-1 rounded bg-green-100 text-green-800">Guided</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                if (level == 3) {
+                    return `
+                        <div class="fade-in space-y-6">
+                            <div class="flex items-center space-x-2 text-teal-700">
+                                <span class="text-2xl">&#9997;</span>
+                                <h3 class="text-xl font-bold">Writing Specifications</h3>
+                            </div>
+                            
+                            <!-- MTE -->
+                            <div>
+                                <h4 class="text-lg font-bold text-stone-800 mb-3 border-b pb-1">MTE (Mid-Term)</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    ${d.mte.map(task => `
+                                        <div class="border ${task.guide === 'Guided' ? 'border-l-4 border-l-green-500' : 'border-l-4 border-l-amber-500'} rounded p-4 shadow-sm">
+                                            <div class="flex justify-between items-start">
+                                                <h5 class="font-bold text-stone-900">${task.name}</h5>
+                                                <span class="text-xs font-bold px-2 py-1 rounded ${task.guide === 'Guided' ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'}">${task.guide}</span>
+                                            </div>
+                                            <div class="mt-2 text-sm text-stone-600">
+                                                <p class="mb-1"><span class="font-bold text-teal-700">Theme:</span> <strong><u>${task.topic}</u></strong></p>
+                                                <p>Marks: <strong>${task.marks}</strong></p>
+                                                <p>Length: ${task.words} words</p>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- LEE -->
+                            <div>
+                                <h4 class="text-lg font-bold text-stone-800 mb-3 border-b pb-1">LEE (Exit Exam)</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    ${d.lee.map(task => `
+                                        <div class="border ${task.guide === 'Guided' ? 'border-l-4 border-l-green-500' : 'border-l-4 border-l-amber-500'} rounded p-4 shadow-sm">
+                                            <div class="flex justify-between items-start">
+                                                <h5 class="font-bold text-stone-900">${task.name}</h5>
+                                                <span class="text-xs font-bold px-2 py-1 rounded ${task.guide === 'Guided' ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'}">${task.guide}</span>
+                                            </div>
+                                            <div class="mt-2 text-sm text-stone-600">
+                                                <p class="mb-1"><span class="font-bold text-teal-700">Theme:</span> <strong><u>${task.topic}</u></strong></p>
+                                                <p>Marks: <strong>${task.marks}</strong></p>
+                                                <p>Length: ${task.words} words</p>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        function renderMarkChart() {
+            // MTE Chart
+            const ctxMte = document.getElementById('mteChart').getContext('2d');
+            new Chart(ctxMte, {
+                type: 'pie',
+                data: {
+                    labels: ['Reading (7.5)', 'Listening (7.5)', 'Writing (10)'],
+                    datasets: [{
+                        data: [7.5, 7.5, 10],
+                        backgroundColor: [
+                            'rgba(20, 184, 166, 0.7)', // teal
+                            'rgba(245, 158, 11, 0.7)', // amber
+                            'rgba(99, 102, 241, 0.7)'  // indigo
+                        ],
+                        borderColor: '#fff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+
+            // LEE Chart
+            const ctxLee = document.getElementById('leeChart').getContext('2d');
+            new Chart(ctxLee, {
+                type: 'pie',
+                data: {
+                    labels: ['Reading (10)', 'Listening (10)', 'Writing (15)'],
+                    datasets: [{
+                        data: [10, 10, 15],
+                        backgroundColor: [
+                            'rgba(20, 184, 166, 0.7)', 
+                            'rgba(245, 158, 11, 0.7)',
+                            'rgba(99, 102, 241, 0.7)'
+                        ],
+                        borderColor: '#fff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+        }
+
+        // --- Controller ---
+
+        function navigate(viewId) {
+            currentState.view = viewId;
+            currentState.levelTab = 'reading'; // Reset tab on level change
+            renderNav();
+            renderContent();
+        }
+
+        function setTab(tabId) {
+            currentState.levelTab = tabId;
+            renderNav(); // Re-render to keep styling correct (optional)
+            renderContent();
+        }
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        function renderContent() {
+            container.innerHTML = ''; // Clear
+
+            // Intro text for context
+            let introHtml = '';
+            
+            if (currentState.view === 'general') {
+                container.innerHTML = getGeneralView();
+            } else if (currentState.view === 'marks') {
+                container.innerHTML = getMarksView();
+                // We must wait for DOM to update before rendering chart
+                setTimeout(renderMarkChart, 0);
+            } else if (currentState.view.startsWith('level')) {
+                const levelNum = currentState.view.replace('level', '');
+                container.innerHTML = getLevelView(levelNum);
+            }
+        }
+
+        // --- Init ---
+        // Setup Mobile Menu Toggle
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        // Start App
+        renderNav();
+        renderContent();
+
+    </script>
+</body>
+</html>
